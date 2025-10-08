@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 # URL database dari Railway
-DATABASE_URL = "postgresql://postgres:vTKbdXlNrDwtRcJFwNgaKhfsylWtnKFH@nozomi.proxy.rlwy.net:35525/railway"
+DATABASE_URL = "postgresql://postgres:HgTeTpcaGoLnlgTvALKvtnLpHWHHVLEI@switchback.proxy.rlwy.net:40617/railway"
 
 # Engine koneksi
 engine = create_engine(DATABASE_URL, echo=True)
