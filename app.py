@@ -3,6 +3,7 @@ from flask_cors import CORS
 from config.database import engine, Base
 from routes.web import web
 import models.wisata_model  # register model
+import models.kategori_model  # register model
 import os  # untuk ambil PORT dari Railway
 
 # Inisialisasi Flask

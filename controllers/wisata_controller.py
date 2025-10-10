@@ -46,41 +46,43 @@ def update_wisata(id_wisata):
     db: Session = next(get_db())
     body = request.json
 
-    siswa = db.query(Wisata).filter(Wisata.id_wisata == id_wisata).first()
-    if not siswa:
-        return jsonify({"message": "Siswa tidak ditemukan"}), 404
+    wisata = db.query(Wisata).filter(Wisata.id_wisata == id_wisata).first()
+    if not wisata:
+        return jsonify({"message": "Wisata tidak ditemukan"}), 404
 
-    # Update field (cek jika ada datanya)
-    if "nama_wisata" in body:
-        Wisata.nama_wisata = body["nama_wisata"]
-    if "lokasi" in body:
-        Wisata.lokasi = body["lokasi"]
-    if "deskripsi" in body:
-        Wisata.deskripsi = body["deskripsi"]
-    if "gambar" in body:
-        Wisata.gambar = body["gambar"]
-    if "id_kategori" in body:
-        Wisata.id_kategori = body["id_kategori"]
+    # Update field sesuai data yang dikirim
+    wisata.nama_wisata = body.get("nama_wisata", wisata.nama_wisata)
+    wisata.lokasi = body.get("lokasi", wisata.lokasi)
+    wisata.deskripsi = body.get("deskripsi", wisata.deskripsi)
+    wisata.gambar = body.get("gambar", wisata.gambar)
+    wisata.id_kategori = body.get("id_kategori", wisata.id_kategori)
+
     db.commit()
-    db.refresh(Wisata)
+    db.refresh(wisata)
 
     return jsonify({
         "message": "Data berhasil diperbarui",
-        "id_wisata": Wisata.id_wisata,
-        "nama_wisata": Wisata.nama_wisata,
-        "lokasi": Wisata.lokasi,
-        "deskripsi": Wisata.deskripsi,
-        "gambar": Wisata.gambar,
-        "id_kategori": Wisata.id_kategori,
-    })
+        "data": {
+            "id_wisata": wisata.id_wisata,
+            "nama_wisata": wisata.nama_wisata,
+            "lokasi": wisata.lokasi,
+            "deskripsi": wisata.deskripsi,
+            "gambar": wisata.gambar,
+            "id_kategori": wisata.id_kategori,
+        }
+    }), 200
 
+
+# =========================
+# DELETE DATA WISATA
+# =========================
 def delete_wisata(id_wisata):
     db: Session = next(get_db())
-    siswa = db.query(Wisata).filter(Wisata.id_wisata == id_wisata).first()
-    if not Wisata:
-        return jsonify({"message": "wisata tidak ditemukan"}), 404
+    wisata = db.query(Wisata).filter(Wisata.id_wisata == id_wisata).first()
+    if not wisata:
+        return jsonify({"message": "Wisata tidak ditemukan"}), 404
 
-    db.delete(Wisata)
+    db.delete(wisata)
     db.commit()
 
-    return jsonify({"message": f"Siswa dengan NIS {id_wisata} berhasil dihapus"})
+    return jsonify({"message": f"Data wisata dengan id {id_wisata} berhasil dihapus"}), 200
