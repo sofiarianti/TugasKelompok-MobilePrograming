@@ -1,6 +1,7 @@
 from flask import jsonify, request
 from config.database import get_db
 from models.wisata_model import Wisata
+from models.kategori_model import Kategori
 from sqlalchemy.orm import Session
 from datetime import datetime
 
@@ -87,3 +88,17 @@ def delete_wisata(id_wisata):
     db.commit()
 
     return jsonify({"message": f"Data wisata dengan id {id_wisata} berhasil dihapus"}), 200
+def get_wisata_by_kategori(id_kategori):
+    db: Session = next(get_db())
+    # Query dengan join antara Wisata dan Kategori berdasarkan id_kategori
+    data = db.query(Wisata).join(Kategori, Wisata.id_kategori == Kategori.id_kategori)\
+        .filter(Kategori.id_kategori == id_kategori).all()
+
+    return jsonify([{
+        "id_wisata": w.id_wisata,
+        "nama_wisata": w.nama_wisata,
+        "lokasi": w.lokasi,
+        "deskripsi": w.deskripsi,
+        "gambar": w.gambar,
+        "id_kategori": w.id_kategori,
+    } for w in data])
