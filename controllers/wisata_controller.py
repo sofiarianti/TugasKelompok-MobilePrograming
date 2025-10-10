@@ -21,7 +21,6 @@ def add_wisata():
     body = request.json
 
     new_data = Wisata(
-        id_wisata=body["id_wisata"],
         nama_wisata=body["nama_wisata"],
         lokasi=body["lokasi"],
         deskripsi=body["deskripsi"],
@@ -34,13 +33,15 @@ def add_wisata():
 
     return jsonify({
         "message": "Data berhasil ditambahkan",
-        "id_wisata": new_data.id_wisata,
-        "nama_wisata": new_data.nama_wisata,
-        "lokasi": new_data.lokasi,
-        "deskripsi": new_data.deskripsi,
-        "gambar": new_data.gambar,
-        "id_kategori": new_data.id_kategori,
-    })
+        "data": {
+            "id_wisata": new_data.id_wisata,
+            "nama_wisata": new_data.nama_wisata,
+            "lokasi": new_data.lokasi,
+            "deskripsi": new_data.deskripsi,
+            "gambar": new_data.gambar,
+            "id_kategori": new_data.id_kategori,
+        }
+    }), 201
 
 def update_wisata(id_wisata):
     db: Session = next(get_db())
